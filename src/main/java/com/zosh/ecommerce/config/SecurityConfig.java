@@ -90,7 +90,7 @@ public class SecurityConfig extends WebMvcAutoConfiguration {
                 .authorizeHttpRequests(auth -> auth.requestMatchers(
                                 "/api/v1/auth/buyer/**",
                                         "/api/v1/auth/picture/**",
-                                        "/api/v1/auth/admin/**",
+                                        "/api/v1/auth/admin/login",
                                         "/api/v1/user/non-expired",
                                         "/api/v1/user/allcategories",
                                         "/api/v1/auth/seller/**",
@@ -107,6 +107,7 @@ public class SecurityConfig extends WebMvcAutoConfiguration {
                                         "/swagger-ui/**",
                                         "/webjars/**",
                                         "/swagger-ui.html","/api/v1/prediction/**-").permitAll()
+                                .requestMatchers("/api/v1/auth/admin/register").hasAuthority("ROLE_ADMIN")
                         .requestMatchers("/api/v1/user/admin/**").hasAnyAuthority("ROLE_ADMIN")
                         .requestMatchers("/api/v1/user/SingleUser","/api/v1/store/**","/api/v1/rating/**").authenticated()
                                 .requestMatchers("/api/v1/user/seller/product/{sellerId}").authenticated()
