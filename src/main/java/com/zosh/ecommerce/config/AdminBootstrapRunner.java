@@ -29,7 +29,7 @@ public class AdminBootstrapRunner implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        if(adminRepo.existsByEmail(email)){
+        if(adminRepo.count()>0){
             log.info("Admin already exist");
             return;
         }
