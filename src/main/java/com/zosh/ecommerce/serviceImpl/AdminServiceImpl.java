@@ -6,6 +6,7 @@ import com.zosh.ecommerce.config.AppConstants;
 import com.zosh.ecommerce.entities.Admin;
 import com.zosh.ecommerce.entities.Role;
 import com.zosh.ecommerce.entities.User;
+import com.zosh.ecommerce.exception.ResourceNotFoundException;
 import com.zosh.ecommerce.repository.AdminRepo;
 import com.zosh.ecommerce.repository.RoleRepo;
 import com.zosh.ecommerce.service.AdminService;
@@ -41,5 +42,17 @@ public class AdminServiceImpl implements AdminService {
 
         Admin newAdmin = this.adminRepo.save(admin);
         return this.modelMapper.map(newAdmin, AdminDto.class);
+    }
+
+    @Override
+    public void createInitialAdmin(String firstName, String lastName, String email, String password) {
+        Admin admin = new Admin();
+        admin.setFirstName(firstName);
+        admin.setLastName(lastName);
+        admin.setEmail(email);
+        admin.setPassword(passwordEncoder.encode(password));
+        Role role = roleRepo.findById(AppConstants.ROLE_ADMIN).orElseThrow(()->new RuntimeException("Admin Role not found"));
+        admin.getRoles().add(role);
+        adminRepo.save(admin);
     }
 }

@@ -1,6 +1,7 @@
 package com.zosh.ecommerce.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -28,6 +29,7 @@ public class Admin {
     private String firstName;
     private String lastName;
     private String mobileNumber;
+    @Email
     private String email;
     private String password;
 

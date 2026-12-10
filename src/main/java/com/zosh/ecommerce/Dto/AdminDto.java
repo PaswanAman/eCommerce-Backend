@@ -1,5 +1,6 @@
 package com.zosh.ecommerce.Dto;
 
+import jakarta.validation.constraints.Email;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ public class AdminDto {
     private String firstName;
     private String lastName;
     private String mobileNumber;
+    @Email
     private String email;
     private String password;
 
